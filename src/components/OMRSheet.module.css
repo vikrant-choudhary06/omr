@@ -1,0 +1,324 @@
+/* ========================================
+   OMR Sheet Component
+   ======================================== */
+
+.sheet {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* Header */
+.sheetHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 2px solid var(--border-default);
+  background: rgba(var(--accent-primary-rgb), 0.03);
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sheetTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sheetIcon {
+  font-size: 1.3rem;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sheetMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.filledCount {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  gap: 0;
+  padding: 0.75rem;
+}
+
+.column {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin: 0.25rem;
+}
+
+/* Column Header */
+.colHeader {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  background: rgba(var(--accent-primary-rgb), 0.06);
+  border-bottom: 1px solid var(--border-default);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.qNumHeader {
+  width: 36px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.optionsHeader {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+}
+
+.optLabel {
+  width: 32px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* Row */
+.row {
+  display: flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+  transition: background var(--transition-fast);
+  gap: 0.25rem;
+}
+
+.row:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.row:hover {
+  background: rgba(var(--accent-primary-rgb), 0.04);
+}
+
+/* Result row states */
+.row.correct {
+  background: rgba(52, 211, 153, 0.04);
+}
+
+.row.wrong {
+  background: rgba(248, 113, 113, 0.04);
+}
+
+.row.unattempted {
+  background: rgba(251, 191, 36, 0.03);
+}
+
+.qNum {
+  width: 36px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+  text-align: center;
+}
+
+/* Bubbles */
+.bubbles {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+}
+
+.bubble {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  overflow: hidden;
+}
+
+.bubble:not(:disabled):hover {
+  border-color: rgba(var(--accent-primary-rgb), 0.5);
+  background: rgba(var(--accent-primary-rgb), 0.08);
+  transform: scale(1.08);
+}
+
+.bubble:not(:disabled):active {
+  transform: scale(0.95);
+}
+
+.bubbleLabel {
+  position: relative;
+  z-index: 2;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.bubbleFill {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  transform: scale(0);
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Selected state */
+.bubble.selected {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(var(--accent-primary-rgb), 0.2);
+}
+
+.bubble.selected .bubbleFill {
+  transform: scale(1);
+}
+
+.bubble.selected .bubbleLabel {
+  color: white;
+  font-weight: 700;
+}
+
+/* Result states */
+.bubble.correct {
+  border-color: var(--success);
+  box-shadow: 0 0 0 2px var(--success-border);
+}
+
+.bubble.correct .bubbleFill {
+  transform: scale(1);
+  background: linear-gradient(135deg, #34d399, #059669);
+}
+
+.bubble.correct .bubbleLabel {
+  color: white;
+}
+
+.bubble.wrong {
+  border-color: var(--error);
+  box-shadow: 0 0 0 2px var(--error-border);
+}
+
+.bubble.wrong .bubbleFill {
+  transform: scale(1);
+  background: linear-gradient(135deg, #f87171, #dc2626);
+}
+
+.bubble.wrong .bubbleLabel {
+  color: white;
+}
+
+.bubble.missed {
+  border-color: var(--success);
+  border-style: dashed;
+  animation: pulse-glow 2s infinite;
+}
+
+.bubble.missed .bubbleLabel {
+  color: var(--success);
+  font-weight: 700;
+}
+
+/* Status icon */
+.statusIcon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.statusIcon.correct {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.statusIcon.wrong {
+  color: var(--error);
+  background: var(--error-bg);
+}
+
+.statusIcon.unattempted {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+/* Disabled */
+.bubble:disabled {
+  cursor: default;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .bubble {
+    width: 28px;
+    height: 28px;
+  }
+
+  .bubbleLabel {
+    font-size: 0.65rem;
+  }
+
+  .row {
+    padding: 0.25rem 0.5rem;
+  }
+
+  .qNum {
+    width: 28px;
+    font-size: 0.72rem;
+  }
+
+  .colHeader {
+    padding: 0.5rem;
+  }
+
+  .optLabel {
+    width: 28px;
+  }
+}
